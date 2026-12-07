@@ -1,23 +1,116 @@
-﻿namespace PlantSitter;
+using Microsoft.Maui.Controls.Shapes;
+
+namespace PlantSitter;
 
 public partial class MainPage : ContentPage
 {
-	int count = 0;
+    private static readonly PlantPreview[] ToCheck =
+    [
+        new("Фикус", "Гостиная · у окна", "plant_ficus.jpg"),
+        new("Монстера", "Гостиная · у балконной двери", "plant_monstera.jpg"),
+        new("Спатифиллум", "Кухня · на полке у окна", "plant_spathiphyllum.jpg"),
+        new("Фиалка", "Кухня · на подоконнике", "plant_violet.jpg")
+    ];
 
-	public MainPage()
-	{
-		InitializeComponent();
-	}
+    private static readonly PlantPreview[] Watered =
+    [
+        new("Папоротник", "Гостиная · на подставке", "plant_fern.jpg"),
+        new("Сансевиерия", "Спальня · на комоде", "plant_sansevieria.jpg"),
+        new("Орхидея", "Спальня · на восточном окне", "plant_orchid.jpg")
+    ];
 
-	private void OnCounterClicked(object? sender, EventArgs e)
-	{
-		count++;
+    public MainPage()
+    {
+        InitializeComponent();
+        PopulateSection(ToCheckSection, "Нужно проверить", ToCheck, "›");
+        PopulateSection(WateredSection, "Уже полито сегодня", Watered, "✓");
+    }
 
-		if (count == 1)
-			CounterBtn.Text = $"Clicked {count} time";
-		else
-			CounterBtn.Text = $"Clicked {count} times";
+    private Color Ink => (Color)Resources["PlantInk"];
+    private Color Muted => (Color)Resources["PlantMuted"];
+    private Color Green => (Color)Resources["PlantGreen"];
 
-		SemanticScreenReader.Announce(CounterBtn.Text);
-	}
+    private void PopulateSection(VerticalStackLayout section, string title, PlantPreview[] plants, string marker)
+    {
+        var heading = new Label
+        {
+            Text = title,
+            TextColor = Ink,
+            FontSize = 20,
+            FontAttributes = FontAttributes.Bold
+        };
+        SemanticProperties.SetHeadingLevel(heading, SemanticHeadingLevel.Level2);
+
+        var header = new Grid
+        {
+            ColumnDefinitions = new ColumnDefinitionCollection
+            {
+                new(GridLength.Star), new(GridLength.Auto)
+            },
+            Padding = new Thickness(0, 0, 14, 2)
+        };
+        header.Add(heading);
+        header.Add(new Label
+        {
+            Text = plants.Length.ToString(),
+            TextColor = Muted,
+            FontSize = 14,
+            FontAttributes = FontAttributes.Bold,
+            VerticalOptions = LayoutOptions.Center
+        }, 1);
+
+        section.Add(header);
+        foreach (var plant in plants)
+            section.Add(CreatePlantRow(plant, marker));
+    }
+
+    private Border CreatePlantRow(PlantPreview plant, string marker)
+    {
+        var row = new Grid
+        {
+            Padding = new Thickness(10, 8),
+            ColumnSpacing = 14,
+            MinimumHeightRequest = 64,
+            ColumnDefinitions = new ColumnDefinitionCollection
+            {
+                new(48), new(GridLength.Star), new(22)
+            }
+        };
+        row.Add(new Border
+        {
+            HeightRequest = 48,
+            VerticalOptions = LayoutOptions.Center,
+            StrokeThickness = 0,
+            StrokeShape = new RoundRectangle { CornerRadius = 9 },
+            Content = new Image { Source = plant.Photo, Aspect = Aspect.AspectFill }
+        });
+        row.Add(new VerticalStackLayout
+        {
+            VerticalOptions = LayoutOptions.Center,
+            Spacing = 5,
+            Children =
+            {
+                new Label { Text = plant.Name, TextColor = Ink, FontSize = 16, FontAttributes = FontAttributes.Bold },
+                new Label { Text = plant.Location, TextColor = Muted, FontSize = 13 }
+            }
+        }, 1);
+        row.Add(new Label
+        {
+            Text = marker,
+            TextColor = Green,
+            FontSize = 18,
+            FontAttributes = FontAttributes.Bold,
+            VerticalTextAlignment = TextAlignment.Center
+        }, 2);
+
+        return new Border
+        {
+            BackgroundColor = Colors.White,
+            StrokeThickness = 0,
+            StrokeShape = new RoundRectangle { CornerRadius = 16 },
+            Content = row
+        };
+    }
+
+    private sealed record PlantPreview(string Name, string Location, string Photo);
 }
