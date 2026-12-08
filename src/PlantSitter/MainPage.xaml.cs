@@ -4,33 +4,18 @@ namespace PlantSitter;
 
 public partial class MainPage : ContentPage
 {
-    private static readonly PlantPreview[] ToCheck =
-    [
-        new("Фикус", "Гостиная · у окна", "plant_ficus.jpg"),
-        new("Монстера", "Гостиная · у балконной двери", "plant_monstera.jpg"),
-        new("Спатифиллум", "Кухня · на полке у окна", "plant_spathiphyllum.jpg"),
-        new("Фиалка", "Кухня · на подоконнике", "plant_violet.jpg")
-    ];
-
-    private static readonly PlantPreview[] Watered =
-    [
-        new("Папоротник", "Гостиная · на подставке", "plant_fern.jpg"),
-        new("Сансевиерия", "Спальня · на комоде", "plant_sansevieria.jpg"),
-        new("Орхидея", "Спальня · на восточном окне", "plant_orchid.jpg")
-    ];
-
     public MainPage()
     {
         InitializeComponent();
-        PopulateSection(ToCheckSection, "Нужно проверить", ToCheck, "›");
-        PopulateSection(WateredSection, "Уже полито сегодня", Watered, "✓");
+        PopulateSection(ToCheckSection, "Нужно проверить", DemoPlants.ToCheck, "›");
+        PopulateSection(WateredSection, "Уже полито сегодня", DemoPlants.Watered, "✓");
     }
 
     private Color Ink => (Color)Resources["PlantInk"];
     private Color Muted => (Color)Resources["PlantMuted"];
     private Color Green => (Color)Resources["PlantGreen"];
 
-    private void PopulateSection(VerticalStackLayout section, string title, PlantPreview[] plants, string marker)
+    private void PopulateSection(VerticalStackLayout section, string title, IReadOnlyList<CollectionPlantPreview> plants, string marker)
     {
         var heading = new Label
         {
@@ -52,7 +37,7 @@ public partial class MainPage : ContentPage
         header.Add(heading);
         header.Add(new Label
         {
-            Text = plants.Length.ToString(),
+            Text = plants.Count.ToString(),
             TextColor = Muted,
             FontSize = 14,
             FontAttributes = FontAttributes.Bold,
@@ -64,7 +49,7 @@ public partial class MainPage : ContentPage
             section.Add(CreatePlantRow(plant, marker));
     }
 
-    private Border CreatePlantRow(PlantPreview plant, string marker)
+    private Border CreatePlantRow(CollectionPlantPreview plant, string marker)
     {
         var row = new Grid
         {
@@ -103,16 +88,18 @@ public partial class MainPage : ContentPage
             VerticalTextAlignment = TextAlignment.Center
         }, 2);
 
-        return new Border
+        var card = new Border
         {
             BackgroundColor = Colors.White,
             StrokeThickness = 0,
             StrokeShape = new RoundRectangle { CornerRadius = 16 },
             Content = row
         };
+        var tap = new TapGestureRecognizer();
+        tap.Tapped += async (_, _) => await PlantDetailsPage.OpenAsync(plant);
+        card.GestureRecognizers.Add(tap);
+        return card;
     }
-
-    private sealed record PlantPreview(string Name, string Location, string Photo);
 
     private async void OpenCollection(object? sender, EventArgs e) =>
         await Shell.Current.GoToAsync("//MainTabs/Collection/CollectionPage");

@@ -1,0 +1,65 @@
+<ContentPage x:Class="PlantSitter.PlantDetailsPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             SafeAreaEdges="Container"
+             BackgroundColor="#F6F7F1">
+    <ContentPage.Resources>
+        <Color x:Key="Ink">#182C23</Color>
+        <Color x:Key="Muted">#52665B</Color>
+        <Color x:Key="Green">#245B43</Color>
+        <Color x:Key="Pale">#E3EDE3</Color>
+        <Style x:Key="Action" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="{StaticResource Pale}" />
+            <Setter Property="TextColor" Value="{StaticResource Green}" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="HeightRequest" Value="52" />
+            <Setter Property="Padding" Value="8,0" />
+        </Style>
+    </ContentPage.Resources>
+    <ScrollView VerticalScrollBarVisibility="Never">
+        <VerticalStackLayout Padding="24,22,24,24">
+            <Button Text="‹ Назад" HorizontalOptions="Start" WidthRequest="100"
+                    Style="{StaticResource Action}" Clicked="GoBack" />
+            <Border Margin="0,18,0,18" HeightRequest="167" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 20" BackgroundColor="{StaticResource Pale}">
+                <Image x:Name="PlantPhoto" Aspect="AspectFill" />
+            </Border>
+            <Label x:Name="PlantName" FontSize="34" FontAttributes="Bold"
+                   TextColor="{StaticResource Ink}" SemanticProperties.HeadingLevel="Level1" />
+            <Label x:Name="PlantLocation" Margin="0,5,0,0" FontSize="15" TextColor="{StaticResource Muted}" />
+            <Label x:Name="PlantStatus" Margin="0,14,0,0" FontSize="14" FontAttributes="Bold"
+                   TextColor="{StaticResource Green}" />
+
+            <Border Margin="0,15,0,0" MinimumHeightRequest="111" Padding="16,14"
+                    StrokeThickness="0" StrokeShape="RoundRectangle 16" BackgroundColor="White">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Как ухаживать" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource Ink}" />
+                    <Label x:Name="CareInstructions" FontSize="15" TextColor="{StaticResource Ink}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid Margin="0,16,0,0" ColumnDefinitions="43*,57*" ColumnSpacing="11">
+                <Button Text="Полито" Style="{StaticResource Action}" BackgroundColor="{StaticResource Green}" TextColor="White" />
+                <Button Grid.Column="1" Text="Проверить завтра" Style="{StaticResource Action}" />
+            </Grid>
+
+            <Grid Margin="0,22,0,7" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <Label Text="История поливов" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource Ink}" />
+                <Label x:Name="HistoryLink" Grid.Column="1" FontSize="13" TextColor="{StaticResource Green}"
+                       VerticalOptions="Center" />
+            </Grid>
+            <Border Padding="14,12" StrokeThickness="0" StrokeShape="RoundRectangle 14" BackgroundColor="White">
+                <VerticalStackLayout Spacing="5">
+                    <Label x:Name="LastWatering" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource Ink}" />
+                    <Label x:Name="WateringNote" FontSize="13" TextColor="{StaticResource Muted}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button x:Name="EditButton" Margin="0,12,0,0" Text="Редактировать" Style="{StaticResource Action}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

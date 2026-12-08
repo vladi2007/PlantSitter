@@ -24,6 +24,9 @@
 
         <DataTemplate x:Key="PlantCard" x:DataType="local:CollectionPlantPreview">
             <Border StrokeThickness="0" StrokeShape="RoundRectangle 18" BackgroundColor="White">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OpenPlant" CommandParameter="{Binding .}" />
+                </Border.GestureRecognizers>
                 <Grid ColumnDefinitions="72,*" MinimumHeightRequest="96" Padding="12" ColumnSpacing="14">
                     <Border StrokeThickness="0" StrokeShape="RoundRectangle 12"
                             HeightRequest="72" VerticalOptions="Center">
