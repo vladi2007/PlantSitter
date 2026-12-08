@@ -1,11 +1,14 @@
-<Shell
-    x:Class="PlantSitter.AppShell"
-    xmlns:local="clr-namespace:PlantSitter"
-    Title="PlantSitter">
-
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
-
+<Shell x:Class="PlantSitter.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:local="clr-namespace:PlantSitter"
+       Title="PlantSitter">
+    <TabBar Route="MainTabs">
+        <Tab Title="Сегодня" Route="Today">
+            <ShellContent Route="TodayPage" ContentTemplate="{DataTemplate local:MainPage}" />
+        </Tab>
+        <Tab Title="Все растения" Route="Collection">
+            <ShellContent Route="CollectionPage" ContentTemplate="{DataTemplate local:AllPlantsPage}" />
+        </Tab>
+    </TabBar>
 </Shell>

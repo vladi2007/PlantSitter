@@ -113,4 +113,7 @@ public partial class MainPage : ContentPage
     }
 
     private sealed record PlantPreview(string Name, string Location, string Photo);
+
+    private async void OpenCollection(object? sender, EventArgs e) =>
+        await Shell.Current.GoToAsync("//MainTabs/Collection/CollectionPage");
 }

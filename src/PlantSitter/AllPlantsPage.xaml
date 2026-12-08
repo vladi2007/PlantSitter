@@ -1,0 +1,75 @@
+<ContentPage x:Class="PlantSitter.AllPlantsPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:PlantSitter"
+             Title="Все растения"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             SafeAreaEdges="Container"
+             BackgroundColor="#F6F7F1">
+    <ContentPage.Resources>
+        <Color x:Key="PlantInk">#182C23</Color>
+        <Color x:Key="PlantMuted">#52665B</Color>
+        <Color x:Key="PlantGreen">#245B43</Color>
+        <Color x:Key="PlantPale">#E3EDE3</Color>
+
+        <Style x:Key="CollectionTab" TargetType="Label">
+            <Setter Property="BackgroundColor" Value="{StaticResource PlantPale}" />
+            <Setter Property="TextColor" Value="{StaticResource PlantGreen}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+            <Setter Property="VerticalTextAlignment" Value="Center" />
+        </Style>
+
+        <DataTemplate x:Key="PlantCard" x:DataType="local:CollectionPlantPreview">
+            <Border StrokeThickness="0" StrokeShape="RoundRectangle 18" BackgroundColor="White">
+                <Grid ColumnDefinitions="72,*" MinimumHeightRequest="96" Padding="12" ColumnSpacing="14">
+                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 12"
+                            HeightRequest="72" VerticalOptions="Center">
+                        <Image Source="{Binding Photo}" Aspect="AspectFill" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                        <Label Text="{Binding Name}" FontSize="17" FontAttributes="Bold"
+                               TextColor="{StaticResource PlantInk}" />
+                        <Label Text="{Binding Location}" FontSize="13" TextColor="{StaticResource PlantMuted}" />
+                        <Label Text="{Binding Status}" FontSize="13" TextColor="{StaticResource PlantGreen}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto">
+        <VerticalStackLayout Padding="24,55,24,20" Spacing="7">
+            <Label Text="Все растения" TextColor="{StaticResource PlantInk}"
+                   FontSize="34" FontAttributes="Bold" SemanticProperties.HeadingLevel="Level1" />
+            <Label x:Name="CollectionCount" FontSize="15" TextColor="{StaticResource PlantMuted}" />
+        </VerticalStackLayout>
+
+        <ScrollView Grid.Row="1" Margin="24,0" VerticalScrollBarVisibility="Never">
+            <VerticalStackLayout x:Name="PlantList" Padding="0,6" Spacing="13"
+                                 BindableLayout.ItemTemplate="{StaticResource PlantCard}" />
+        </ScrollView>
+
+        <Border Grid.Row="2" Margin="24,16,24,20" StrokeThickness="0"
+                StrokeShape="RoundRectangle 14" HeightRequest="52" BackgroundColor="{StaticResource PlantGreen}">
+            <Label Text="+ Добавить растение" FontSize="15" FontAttributes="Bold" TextColor="White"
+                   HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+        </Border>
+
+        <Grid Grid.Row="3" ColumnDefinitions="*,*,*" ColumnSpacing="7"
+              BackgroundColor="White" Padding="20,10,20,14">
+            <Border StrokeThickness="0" StrokeShape="RoundRectangle 14" HeightRequest="52">
+                <Button Text="Сегодня" Clicked="OpenToday" FontSize="13" FontAttributes="Bold" Padding="0" CornerRadius="14" BackgroundColor="{StaticResource PlantPale}" TextColor="{StaticResource PlantGreen}" />
+            </Border>
+            <Border Grid.Column="1" StrokeThickness="0" StrokeShape="RoundRectangle 14" HeightRequest="52">
+                <Label Text="Все растения" Style="{StaticResource CollectionTab}"
+                       BackgroundColor="{StaticResource PlantGreen}" TextColor="White" />
+            </Border>
+            <Border Grid.Column="2" StrokeThickness="0" StrokeShape="RoundRectangle 14" HeightRequest="52">
+                <Label Text="Календарь" Style="{StaticResource CollectionTab}" />
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>
