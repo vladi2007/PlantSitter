@@ -1,0 +1,99 @@
+using System.Text.Json;
+
+namespace PlantSitter;
+
+internal sealed class DemoPlantStore
+{
+    public static DemoPlantStore Current { get; } =
+        new(Path.Combine(FileSystem.AppDataDirectory, "demo-plants.json"));
+
+    private readonly string path;
+    private readonly SemaphoreSlim fileLock = new(1, 1);
+
+    internal DemoPlantStore(string path) => this.path = path;
+
+    public async Task<PlantSnapshot> LoadAsync()
+    {
+        await fileLock.WaitAsync();
+        try
+        {
+            return await LoadCoreAsync();
+        }
+        finally
+        {
+            fileLock.Release();
+        }
+    }
+
+    public Task PostponeCheckAsync(string plantId, DateOnly today) =>
+        UpdatePlantAsync(plantId, (snapshot, index) =>
+        {
+            var plant = snapshot.Plants[index];
+            var tomorrow = today.AddDays(1);
+            if (plant.NextCheck >= tomorrow)
+                return snapshot;
+
+            snapshot.Plants[index] = plant with { NextCheck = tomorrow };
+            return snapshot;
+        });
+
+    public Task RecordWateringAsync(string plantId, DateOnly today) =>
+        UpdatePlantAsync(plantId, (snapshot, index) =>
+        {
+            if (snapshot.Waterings.Any(record => record.PlantId == plantId && record.Date == today))
+                return snapshot;
+
+            var plant = snapshot.Plants[index];
+            snapshot.Plants[index] = plant with { NextCheck = today.AddDays(plant.CheckIntervalDays) };
+            return snapshot with { Waterings = [.. snapshot.Waterings, new WateringRecord(plantId, today)] };
+        });
+
+    private async Task UpdatePlantAsync(string plantId, Func<PlantSnapshot, int, PlantSnapshot> update)
+    {
+        await fileLock.WaitAsync();
+        try
+        {
+            var snapshot = await LoadCoreAsync();
+            var index = Array.FindIndex(snapshot.Plants, plant => plant.Id == plantId);
+            if (index < 0)
+                throw new InvalidOperationException("The demo plant no longer exists.");
+
+            await SaveCoreAsync(update(snapshot, index));
+        }
+        finally
+        {
+            fileLock.Release();
+        }
+    }
+
+    private async Task<PlantSnapshot> LoadCoreAsync()
+    {
+        if (File.Exists(path))
+        {
+            await using var saved = File.OpenRead(path);
+            return await JsonSerializer.DeserializeAsync<PlantSnapshot>(saved)
+                ?? throw new JsonException("The demo plant file is empty.");
+        }
+
+        var snapshot = DemoPlants.CreateSnapshot();
+        await SaveCoreAsync(snapshot);
+        return snapshot;
+    }
+
+    private async Task SaveCoreAsync(PlantSnapshot snapshot)
+    {
+        string temporaryPath = path + ".tmp";
+        try
+        {
+            await using (var stream = File.Create(temporaryPath))
+                await JsonSerializer.SerializeAsync(stream, snapshot);
+
+            File.Move(temporaryPath, path, overwrite: true);
+        }
+        finally
+        {
+            if (File.Exists(temporaryPath))
+                File.Delete(temporaryPath);
+        }
+    }
+}

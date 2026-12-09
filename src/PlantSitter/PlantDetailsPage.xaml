@@ -43,8 +43,8 @@
             </Border>
 
             <Grid Margin="0,16,0,0" ColumnDefinitions="43*,57*" ColumnSpacing="11">
-                <Button Text="Полито" Style="{StaticResource Action}" BackgroundColor="{StaticResource Green}" TextColor="White" />
-                <Button Grid.Column="1" Text="Проверить завтра" Style="{StaticResource Action}" />
+                <Button x:Name="WaterButton" Text="Полито" Style="{StaticResource Action}" BackgroundColor="{StaticResource Green}" TextColor="White" Clicked="RecordWatering" />
+                <Button x:Name="PostponeButton" Grid.Column="1" Text="Проверить завтра" Style="{StaticResource Action}" Clicked="PostponeCheck" />
             </Grid>
 
             <Grid Margin="0,22,0,7" ColumnDefinitions="*,Auto" ColumnSpacing="8">

@@ -7,8 +7,26 @@ public partial class MainPage : ContentPage
     public MainPage()
     {
         InitializeComponent();
-        PopulateSection(ToCheckSection, "Нужно проверить", DemoPlants.ToCheck, "›");
-        PopulateSection(WateredSection, "Уже полито сегодня", DemoPlants.Watered, "✓");
+    }
+
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        PlantSnapshot snapshot;
+        try
+        {
+            snapshot = await DemoPlantStore.Current.LoadAsync();
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException or System.Text.Json.JsonException)
+        {
+            snapshot = DemoPlants.CreateSnapshot();
+        }
+
+        ToCheckSection.Children.Clear();
+        WateredSection.Children.Clear();
+        PopulateSection(ToCheckSection, "Нужно проверить", snapshot.ToCheck(DemoPlants.Today), "›");
+        PopulateSection(WateredSection, "Уже полито сегодня", snapshot.Watered(DemoPlants.Today), "✓");
     }
 
     private Color Ink => (Color)Resources["PlantInk"];

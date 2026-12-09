@@ -4,6 +4,7 @@ public partial class PlantDetailsPage : ContentPage, IQueryAttributable
 {
     internal const string RouteName = "plant-details";
     private const string PlantKey = "plant";
+    private CollectionPlantPreview? currentPlant;
 
     public PlantDetailsPage() => InitializeComponent();
 
@@ -15,6 +16,8 @@ public partial class PlantDetailsPage : ContentPage, IQueryAttributable
         if (!query.TryGetValue(PlantKey, out var value) || value is not CollectionPlantPreview plant)
             return;
 
+        currentPlant = plant;
+        UpdateCareButtons(plant);
         Title = PlantName.Text = plant.Name;
         PlantPhoto.Source = plant.Photo;
         PlantLocation.Text = plant.Location;
@@ -25,9 +28,48 @@ public partial class PlantDetailsPage : ContentPage, IQueryAttributable
         HistoryLink.Text = isFicus ? "Все записи (24) ›" : "";
         HistoryLink.IsVisible = isFicus;
         LastWatering.Text = plant.LastWatering ?? "Пока нет записей";
-        WateringNote.Text = isFicus ? "У окна земля сохла медленно. В следующий раз проверить грунт глубже." : "";
-        WateringNote.IsVisible = isFicus;
+        WateringNote.Text = plant.WateringNote;
+        WateringNote.IsVisible = !string.IsNullOrEmpty(plant.WateringNote);
         EditButton.IsVisible = isFicus;
+    }
+
+    private void UpdateCareButtons(CollectionPlantPreview plant)
+    {
+        WaterButton.IsEnabled = !plant.WateredToday;
+        PostponeButton.IsEnabled = plant.NeedsCheck && !plant.WateredToday;
+    }
+
+    private async void PostponeCheck(object? sender, EventArgs e)
+    {
+        if (PostponeButton.IsEnabled)
+            await SaveCareActionAsync(DemoPlantStore.Current.PostponeCheckAsync, "Проверку не удалось перенести");
+    }
+
+    private async void RecordWatering(object? sender, EventArgs e)
+    {
+        if (WaterButton.IsEnabled)
+            await SaveCareActionAsync(DemoPlantStore.Current.RecordWateringAsync, "Полив не удалось записать");
+    }
+
+    private async Task SaveCareActionAsync(Func<string, DateOnly, Task> save, string failureTitle)
+    {
+        if (currentPlant is not { } plant)
+            return;
+
+        WaterButton.IsEnabled = PostponeButton.IsEnabled = false;
+        try
+        {
+            await save(plant.Id, DemoPlants.Today);
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException
+            or System.Text.Json.JsonException or InvalidOperationException)
+        {
+            UpdateCareButtons(plant);
+            await DisplayAlertAsync(failureTitle, "Попробуйте ещё раз.", "ОК");
+            return;
+        }
+
+        await Shell.Current.GoToAsync("..");
     }
 
     private async void GoBack(object? sender, EventArgs e) => await Shell.Current.GoToAsync("..");

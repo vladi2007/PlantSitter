@@ -5,8 +5,25 @@ public partial class AllPlantsPage : ContentPage
     public AllPlantsPage()
     {
         InitializeComponent();
-        CollectionCount.Text = $"{DemoPlants.Collection.Count} растений";
-        BindableLayout.SetItemsSource(PlantList, DemoPlants.Collection);
+    }
+
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        PlantSnapshot snapshot;
+        try
+        {
+            snapshot = await DemoPlantStore.Current.LoadAsync();
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException or System.Text.Json.JsonException)
+        {
+            snapshot = DemoPlants.CreateSnapshot();
+        }
+
+        var plants = snapshot.Collection(DemoPlants.Today);
+        CollectionCount.Text = $"{plants.Length} растений";
+        BindableLayout.SetItemsSource(PlantList, plants);
     }
 
     private async void OpenToday(object? sender, EventArgs e) =>
