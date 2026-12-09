@@ -48,6 +48,17 @@ internal sealed class DemoPlantStore
             return snapshot with { Waterings = [.. snapshot.Waterings, new WateringRecord(plantId, today)] };
         });
 
+    public Task AddWateringNoteAsync(string plantId, DateOnly date, string note) =>
+        UpdatePlantAsync(plantId, (snapshot, _) =>
+        {
+            int index = Array.FindIndex(snapshot.Waterings, record => record.PlantId == plantId && record.Date == date);
+            if (index < 0)
+                throw new InvalidOperationException("The watering record no longer exists.");
+
+            snapshot.Waterings[index] = snapshot.Waterings[index] with { Note = note };
+            return snapshot;
+        });
+
     private async Task UpdatePlantAsync(string plantId, Func<PlantSnapshot, int, PlantSnapshot> update)
     {
         await fileLock.WaitAsync();

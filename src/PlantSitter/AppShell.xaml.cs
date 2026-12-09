@@ -6,5 +6,6 @@ public partial class AppShell : Shell
 	{
 		InitializeComponent();
 		Routing.RegisterRoute(PlantDetailsPage.RouteName, typeof(PlantDetailsPage));
+		Routing.RegisterRoute(WateringNotePage.RouteName, typeof(WateringNotePage));
 	}
 }

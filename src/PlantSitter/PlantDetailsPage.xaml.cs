@@ -48,10 +48,10 @@ public partial class PlantDetailsPage : ContentPage, IQueryAttributable
     private async void RecordWatering(object? sender, EventArgs e)
     {
         if (WaterButton.IsEnabled)
-            await SaveCareActionAsync(DemoPlantStore.Current.RecordWateringAsync, "Полив не удалось записать");
+            await SaveCareActionAsync(DemoPlantStore.Current.RecordWateringAsync, "Полив не удалось записать", openNote: true);
     }
 
-    private async Task SaveCareActionAsync(Func<string, DateOnly, Task> save, string failureTitle)
+    private async Task SaveCareActionAsync(Func<string, DateOnly, Task> save, string failureTitle, bool openNote = false)
     {
         if (currentPlant is not { } plant)
             return;
@@ -70,6 +70,8 @@ public partial class PlantDetailsPage : ContentPage, IQueryAttributable
         }
 
         await Shell.Current.GoToAsync("..");
+        if (openNote)
+            await WateringNotePage.OpenAsync(plant);
     }
 
     private async void GoBack(object? sender, EventArgs e) => await Shell.Current.GoToAsync("..");

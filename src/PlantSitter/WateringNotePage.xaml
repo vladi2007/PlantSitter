@@ -1,0 +1,39 @@
+<ContentPage x:Class="PlantSitter.WateringNotePage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Заметка о поливе"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             SafeAreaEdges="All"
+             BackgroundColor="#F6F7F1">
+    <ContentPage.Resources>
+        <Style x:Key="NoteButton" TargetType="Button">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="HeightRequest" Value="48" />
+            <Setter Property="CornerRadius" Value="14" />
+        </Style>
+    </ContentPage.Resources>
+    <ScrollView>
+        <VerticalStackLayout Padding="24,72,24,24">
+            <Label Text="Заметка о поливе" FontSize="29" FontAttributes="Bold"
+                   TextColor="#182C23" SemanticProperties.HeadingLevel="Level1" />
+            <Label x:Name="PlantAndDate" Margin="0,10,0,0" FontSize="16" TextColor="#52665B" />
+            <Label Text="Комментарий (необязательно)" Margin="0,46,0,10"
+                   FontSize="14" TextColor="#182C23" />
+            <Border StrokeThickness="0" StrokeShape="RoundRectangle 14"
+                    BackgroundColor="White" Padding="14,10">
+                <Editor x:Name="Comment" HeightRequest="128" FontSize="14"
+                        BackgroundColor="Transparent" TextColor="#182C23" PlaceholderColor="#52665B"
+                        Placeholder="Что стоит вспомнить в следующий раз?"
+                        TextChanged="UpdateSaveButton" />
+            </Border>
+            <Button x:Name="SaveButton" Text="Сохранить заметку" Margin="0,20,0,0"
+                    BackgroundColor="#245B43" TextColor="White" Style="{StaticResource NoteButton}"
+                    IsVisible="False" Clicked="SaveNote" />
+            <Button x:Name="SkipButton" Text="Пропустить" Margin="0,10,0,0"
+                    BackgroundColor="#E3EDE3" TextColor="#245B43" Style="{StaticResource NoteButton}"
+                    Clicked="SkipNote" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
