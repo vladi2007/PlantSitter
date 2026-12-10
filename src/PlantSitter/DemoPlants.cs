@@ -7,6 +7,34 @@ internal static class DemoPlants
     // Keep the mock date fixed so screenshots reproduce the Figma scenario.
     public static DateOnly Today { get; } = new(2026, 12, 10);
 
+    public static IReadOnlyList<WateringRecord> FicusHistory { get; } =
+    [
+        new("ficus", Today.AddDays(-7), "У окна земля сохла медленно. В следующий раз проверить грунт глубже."),
+        new("ficus", Today.AddDays(-14), "Переставил горшок с подоконника на подставку рядом с балконной дверью. Сверху земля казалась сухой, но у дальней стенки горшка ещё оставалась влажной. Поливал медленно, в два приёма. Через десять минут проверил поддон и слил остаток воды. В следующий раз сначала проверить грунт со стороны окна и посмотреть, не скручивается ли молодой лист."),
+        new("ficus", Today.AddDays(-21), "Поддон проверил вечером."),
+        new("ficus", Today.AddDays(-28)),
+        new("ficus", Today.AddDays(-35), "Убрал сухой лист."),
+        new("ficus", Today.AddDays(-42), "Проверил землю у стенки горшка."),
+        new("ficus", Today.AddDays(-49)),
+        new("ficus", Today.AddDays(-56)),
+        new("ficus", Today.AddDays(-63), "Поддон проверил вечером."),
+        new("ficus", Today.AddDays(-70)),
+        new("ficus", Today.AddDays(-77), "Убрал сухой лист."),
+        new("ficus", Today.AddDays(-84), "Проверил землю у стенки горшка."),
+        new("ficus", Today.AddDays(-91)),
+        new("ficus", Today.AddDays(-98)),
+        new("ficus", Today.AddDays(-105), "Поддон проверил вечером."),
+        new("ficus", Today.AddDays(-112)),
+        new("ficus", Today.AddDays(-119), "Убрал сухой лист."),
+        new("ficus", Today.AddDays(-126), "Проверил землю у стенки горшка."),
+        new("ficus", Today.AddDays(-133)),
+        new("ficus", Today.AddDays(-140)),
+        new("ficus", Today.AddDays(-147), "Поддон проверил вечером."),
+        new("ficus", Today.AddDays(-154)),
+        new("ficus", Today.AddDays(-161), "Убрал сухой лист."),
+        new("ficus", Today.AddDays(-168), "Проверил землю у стенки горшка."),
+    ];
+
     public static PlantSnapshot CreateSnapshot() => new(
     [
         new("ficus", "Фикус", "Гостиная · у окна", "plant_ficus.jpg",
@@ -27,7 +55,7 @@ internal static class DemoPlants
             "Проверь, просохла ли земля. После полива слей лишнюю воду из поддона.", Today.AddDays(11), 11)
     ],
     [
-        new("ficus", Today.AddDays(-7), "У окна земля сохла медленно. В следующий раз проверить грунт глубже."),
+        .. FicusHistory,
         new("sansevieria", Today),
         new("orchid", Today),
         new("fern", Today)
@@ -68,13 +96,14 @@ internal sealed record PlantSnapshot(Plant[] Plants, WateringRecord[] Waterings)
             status = $"Полито сегодня · проверка {FormatDate(plant.NextCheck)}";
 
         return new(plant.Id, plant.Name, plant.Location, status, plant.Photo, plant.CareInstructions,
-            lastWatering is null ? null : $"{FormatDate(lastWatering.Date)} · Полито", lastWatering?.Note, wateredToday, plant.NextCheck <= today);
+            lastWatering is null ? null : $"{FormatDate(lastWatering.Date)} · Полито", lastWatering?.Note, wateredToday, plant.NextCheck <= today,
+            Waterings.Count(record => record.PlantId == plant.Id));
     }
 
-    private static string FormatDate(DateOnly date) =>
+    internal static string FormatDate(DateOnly date) =>
         date.ToString("d MMMM", CultureInfo.GetCultureInfo("ru-RU"));
 }
 
 internal sealed record CollectionPlantPreview(
     string Id, string Name, string Location, string Status, string Photo, string CareInstructions,
-    string? LastWatering, string? WateringNote, bool WateredToday, bool NeedsCheck);
+    string? LastWatering, string? WateringNote, bool WateredToday, bool NeedsCheck, int WateringCount);

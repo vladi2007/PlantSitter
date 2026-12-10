@@ -49,8 +49,7 @@
 
             <Grid Margin="0,22,0,7" ColumnDefinitions="*,Auto" ColumnSpacing="8">
                 <Label Text="История поливов" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource Ink}" />
-                <Label x:Name="HistoryLink" Grid.Column="1" FontSize="13" TextColor="{StaticResource Green}"
-                       VerticalOptions="Center" />
+                <Button x:Name="HistoryLink" Grid.Column="1" FontSize="13" Padding="6,0" MinimumHeightRequest="44" BackgroundColor="Transparent" TextColor="{StaticResource Green}" Clicked="OpenHistory" />
             </Grid>
             <Border Padding="14,12" StrokeThickness="0" StrokeShape="RoundRectangle 14" BackgroundColor="White">
                 <VerticalStackLayout Spacing="5">

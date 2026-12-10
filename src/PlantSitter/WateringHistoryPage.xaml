@@ -1,0 +1,41 @@
+<ContentPage x:Class="PlantSitter.WateringHistoryPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:PlantSitter"
+             Title="История поливов"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             SafeAreaEdges="Container"
+             BackgroundColor="#F6F7F1">
+    <Grid RowDefinitions="Auto,*" Padding="24,22,24,12" RowSpacing="24">
+        <VerticalStackLayout>
+            <Button Text="‹ Назад" Clicked="GoBack" FontSize="15" FontAttributes="Bold"
+                    HorizontalOptions="Start" WidthRequest="94" HeightRequest="46" CornerRadius="14"
+                    BackgroundColor="#E3EDE3" TextColor="#245B43" />
+            <Label Text="История поливов" Margin="0,20,0,8" FontSize="29" FontAttributes="Bold"
+                   TextColor="#182C23" SemanticProperties.HeadingLevel="Level1" />
+            <Label x:Name="PlantSummary" FontSize="15" TextColor="#52665B" />
+        </VerticalStackLayout>
+
+        <CollectionView x:Name="HistoryList" Grid.Row="1" SelectionMode="None">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="9" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.EmptyView>
+                <Label x:Name="EmptyMessage" Text="Пока нет записей о поливе"
+                       FontSize="15" TextColor="#52665B" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:WateringHistoryItem">
+                    <Border BackgroundColor="White" StrokeThickness="0" StrokeShape="RoundRectangle 14"
+                            Padding="14,12">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="{Binding Heading}" FontSize="14" FontAttributes="Bold" TextColor="#182C23" />
+                            <Label Text="{Binding Note}" IsVisible="{Binding HasNote}" FontSize="14" TextColor="#52665B" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

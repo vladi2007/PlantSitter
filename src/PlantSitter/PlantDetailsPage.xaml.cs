@@ -25,8 +25,7 @@ public partial class PlantDetailsPage : ContentPage, IQueryAttributable
         CareInstructions.Text = plant.CareInstructions;
 
         bool isFicus = plant.Photo == "plant_ficus.jpg";
-        HistoryLink.Text = isFicus ? "Все записи (24) ›" : "";
-        HistoryLink.IsVisible = isFicus;
+        HistoryLink.Text = $"Все записи ({plant.WateringCount}) ›";
         LastWatering.Text = plant.LastWatering ?? "Пока нет записей";
         WateringNote.Text = plant.WateringNote;
         WateringNote.IsVisible = !string.IsNullOrEmpty(plant.WateringNote);
@@ -72,6 +71,12 @@ public partial class PlantDetailsPage : ContentPage, IQueryAttributable
         await Shell.Current.GoToAsync("..");
         if (openNote)
             await WateringNotePage.OpenAsync(plant);
+    }
+
+    private async void OpenHistory(object? sender, EventArgs e)
+    {
+        if (currentPlant is { } plant)
+            await WateringHistoryPage.OpenAsync(plant);
     }
 
     private async void GoBack(object? sender, EventArgs e) => await Shell.Current.GoToAsync("..");

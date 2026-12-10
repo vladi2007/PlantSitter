@@ -81,9 +81,22 @@ internal sealed class DemoPlantStore
     {
         if (File.Exists(path))
         {
-            await using var saved = File.OpenRead(path);
-            return await JsonSerializer.DeserializeAsync<PlantSnapshot>(saved)
-                ?? throw new JsonException("The demo plant file is empty.");
+            PlantSnapshot stored;
+            await using (var saved = File.OpenRead(path))
+            {
+                stored = await JsonSerializer.DeserializeAsync<PlantSnapshot>(saved)
+                    ?? throw new JsonException("The demo plant file is empty.");
+            }
+
+            // Add the expanded mock history to existing demo installations.
+            var missingHistory = DemoPlants.FicusHistory.Where(seed =>
+                !stored.Waterings.Any(record => record.PlantId == seed.PlantId && record.Date == seed.Date)).ToArray();
+            if (missingHistory.Length == 0)
+                return stored;
+
+            stored = stored with { Waterings = [.. stored.Waterings, .. missingHistory] };
+            await SaveCoreAsync(stored);
+            return stored;
         }
 
         var snapshot = DemoPlants.CreateSnapshot();
