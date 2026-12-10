@@ -26,6 +26,9 @@ public partial class AllPlantsPage : ContentPage
         BindableLayout.SetItemsSource(PlantList, plants);
     }
 
+    private async void OpenNewPlant(object? sender, EventArgs e) =>
+        await Shell.Current.GoToAsync(NewPlantPage.RouteName);
+
     private async void OpenToday(object? sender, EventArgs e) =>
         await Shell.Current.GoToAsync("//MainTabs/Today/TodayPage");
 

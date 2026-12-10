@@ -25,6 +25,20 @@ internal sealed class DemoPlantStore
         }
     }
 
+    public async Task AddPlantAsync(Plant plant)
+    {
+        await fileLock.WaitAsync();
+        try
+        {
+            var snapshot = await LoadCoreAsync();
+            await SaveCoreAsync(snapshot with { Plants = [.. snapshot.Plants, plant] });
+        }
+        finally
+        {
+            fileLock.Release();
+        }
+    }
+
     public Task PostponeCheckAsync(string plantId, DateOnly today) =>
         UpdatePlantAsync(plantId, (snapshot, index) =>
         {

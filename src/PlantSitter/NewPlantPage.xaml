@@ -1,0 +1,88 @@
+<ContentPage x:Class="PlantSitter.NewPlantPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Новое растение"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             SafeAreaEdges="All"
+             BackgroundColor="#F6F7F1">
+    <ContentPage.Resources>
+        <Style x:Key="FieldLabel" TargetType="Label">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="#182C23" />
+        </Style>
+        <Style x:Key="FieldBox" TargetType="Border">
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="Padding" Value="14,0" />
+            <Setter Property="MinimumHeightRequest" Value="48" />
+        </Style>
+        <Style x:Key="FieldError" TargetType="Label">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="MinimumHeightRequest" Value="17" />
+            <Setter Property="TextColor" Value="#9C3228" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,22,24,24" Spacing="12">
+            <Button Text="‹ Назад" Clicked="GoBack" FontSize="15" FontAttributes="Bold"
+                    HorizontalOptions="Start" WidthRequest="100" HeightRequest="52" CornerRadius="14"
+                    BackgroundColor="#E3EDE3" TextColor="#245B43" />
+            <Label Text="Новое растение" Margin="0,6,0,6" FontSize="29" FontAttributes="Bold"
+                   TextColor="#182C23" SemanticProperties.HeadingLevel="Level1" />
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Название" Style="{StaticResource FieldLabel}" />
+                <Border Style="{StaticResource FieldBox}">
+                    <Entry x:Name="Name" Placeholder="Например, алоэ" TextColor="#182C23" />
+                </Border>
+                <Label x:Name="NameError" Style="{StaticResource FieldError}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Расположение" Style="{StaticResource FieldLabel}" />
+                <Border Style="{StaticResource FieldBox}">
+                    <Entry x:Name="Location" Placeholder="Комната и ориентир" TextColor="#182C23" />
+                </Border>
+                <Label x:Name="LocationError" Style="{StaticResource FieldError}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Инструкция по уходу" Style="{StaticResource FieldLabel}" />
+                <Border Style="{StaticResource FieldBox}">
+                    <Editor x:Name="Instructions" Placeholder="Инструкция владельца" HeightRequest="66" TextColor="#182C23" />
+                </Border>
+                <Label x:Name="InstructionsError" Style="{StaticResource FieldError}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Дата проверки" Style="{StaticResource FieldLabel}" />
+                <Border Style="{StaticResource FieldBox}">
+                    <Grid>
+                        <DatePicker x:Name="CheckDate" Date="{x:Null}" Format="dd.MM.yyyy"
+                                    TextColor="#182C23" DateSelected="UpdateDatePlaceholder"
+                                    SemanticProperties.Description="Дата проверки" />
+                        <Label x:Name="DatePlaceholder" Text="Выбрать дату" FontSize="14" TextColor="#52665B"
+                               VerticalOptions="Center" InputTransparent="True" />
+                    </Grid>
+                </Border>
+                <Label x:Name="CheckDateError" Style="{StaticResource FieldError}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Интервал после полива, дней" Style="{StaticResource FieldLabel}" />
+                <Border Style="{StaticResource FieldBox}">
+                    <Entry x:Name="Interval" Placeholder="Например, 7" TextColor="#182C23" Keyboard="Numeric" />
+                </Border>
+                <Label x:Name="IntervalError" Style="{StaticResource FieldError}" />
+            </VerticalStackLayout>
+
+            <Button x:Name="SaveButton" Text="Сохранить" Clicked="SavePlant" HeightRequest="52"
+                    CornerRadius="14" FontSize="15" FontAttributes="Bold"
+                    BackgroundColor="#245B43" TextColor="White" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

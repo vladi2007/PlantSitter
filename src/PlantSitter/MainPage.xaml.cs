@@ -82,6 +82,7 @@ public partial class MainPage : ContentPage
         row.Add(new Border
         {
             HeightRequest = 48,
+            BackgroundColor = (Color)Resources["PlantPale"],
             VerticalOptions = LayoutOptions.Center,
             StrokeThickness = 0,
             StrokeShape = new RoundRectangle { CornerRadius = 9 },

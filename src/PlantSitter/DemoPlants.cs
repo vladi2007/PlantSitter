@@ -62,7 +62,7 @@ internal static class DemoPlants
     ]);
 }
 
-internal sealed record Plant(string Id, string Name, string Location, string Photo,
+internal sealed record Plant(string Id, string Name, string Location, string? Photo,
     string CareInstructions, DateOnly NextCheck, int CheckIntervalDays);
 
 internal sealed record WateringRecord(string PlantId, DateOnly Date, string? Note = null);
@@ -105,5 +105,5 @@ internal sealed record PlantSnapshot(Plant[] Plants, WateringRecord[] Waterings)
 }
 
 internal sealed record CollectionPlantPreview(
-    string Id, string Name, string Location, string Status, string Photo, string CareInstructions,
+    string Id, string Name, string Location, string Status, string? Photo, string CareInstructions,
     string? LastWatering, string? WateringNote, bool WateredToday, bool NeedsCheck, int WateringCount);

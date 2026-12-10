@@ -29,7 +29,7 @@
                 </Border.GestureRecognizers>
                 <Grid ColumnDefinitions="72,*" MinimumHeightRequest="96" Padding="12" ColumnSpacing="14">
                     <Border StrokeThickness="0" StrokeShape="RoundRectangle 12"
-                            HeightRequest="72" VerticalOptions="Center">
+                            HeightRequest="72" VerticalOptions="Center" BackgroundColor="{StaticResource PlantPale}">
                         <Image Source="{Binding Photo}" Aspect="AspectFill" />
                     </Border>
                     <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
@@ -55,11 +55,9 @@
                                  BindableLayout.ItemTemplate="{StaticResource PlantCard}" />
         </ScrollView>
 
-        <Border Grid.Row="2" Margin="24,16,24,20" StrokeThickness="0"
-                StrokeShape="RoundRectangle 14" HeightRequest="52" BackgroundColor="{StaticResource PlantGreen}">
-            <Label Text="+ Добавить растение" FontSize="15" FontAttributes="Bold" TextColor="White"
-                   HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
-        </Border>
+        <Button Grid.Row="2" Margin="24,16,24,20" Text="+ Добавить растение"
+                HeightRequest="52" CornerRadius="14" FontSize="15" FontAttributes="Bold"
+                BackgroundColor="{StaticResource PlantGreen}" TextColor="White" Clicked="OpenNewPlant" />
 
         <Grid Grid.Row="3" ColumnDefinitions="*,*,*" ColumnSpacing="7"
               BackgroundColor="White" Padding="20,10,20,14">
