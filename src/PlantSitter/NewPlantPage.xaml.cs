@@ -2,11 +2,52 @@ using System.Globalization;
 
 namespace PlantSitter;
 
-public partial class NewPlantPage : ContentPage
+public partial class NewPlantPage : ContentPage, IQueryAttributable
 {
     internal const string RouteName = "new-plant";
 
+    private const string PlantKey = "edit-plant";
+    private string? editPlantId;
+
     public NewPlantPage() => InitializeComponent();
+
+    internal static Task OpenEditAsync(string plantId) =>
+        Shell.Current.GoToAsync(RouteName, new ShellNavigationQueryParameters { [PlantKey] = plantId });
+
+    public void ApplyQueryAttributes(IDictionary<string, object> query)
+    {
+        if (query.TryGetValue(PlantKey, out var value) && value is string plantId)
+            editPlantId = plantId;
+    }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        if (editPlantId is not { } plantId)
+            return;
+
+        Title = FormHeading.Text = "Редактирование";
+        SaveButton.IsEnabled = false;
+        try
+        {
+            var snapshot = await DemoPlantStore.Current.LoadAsync();
+            var plant = snapshot.Plants.FirstOrDefault(item => item.Id == plantId)
+                ?? throw new InvalidOperationException("The demo plant no longer exists.");
+
+            Name.Text = plant.Name;
+            Location.Text = plant.Location;
+            Instructions.Text = plant.CareInstructions;
+            CheckDate.Date = plant.NextCheck.ToDateTime(TimeOnly.MinValue);
+            Interval.Text = plant.CheckIntervalDays.ToString(CultureInfo.InvariantCulture);
+            DatePlaceholder.IsVisible = false;
+            SaveButton.IsEnabled = true;
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException
+            or System.Text.Json.JsonException or InvalidOperationException)
+        {
+            await DisplayAlertAsync("Растение не удалось загрузить", "Вернитесь в карточку и попробуйте ещё раз.", "ОК");
+        }
+    }
 
     private void UpdateDatePlaceholder(object? sender, DateChangedEventArgs e)
     {
@@ -36,15 +77,18 @@ public partial class NewPlantPage : ContentPage
             || checkDate is not { } date || !validInterval)
             return;
 
-        var plant = new Plant(Guid.NewGuid().ToString("N"), name, location, null, instructions,
+        var plant = new Plant(editPlantId ?? Guid.NewGuid().ToString("N"), name, location, null, instructions,
             DateOnly.FromDateTime(date), interval);
 
         SaveButton.IsEnabled = false;
         try
         {
-            await DemoPlantStore.Current.AddPlantAsync(plant);
+            if (editPlantId is null)
+                await DemoPlantStore.Current.AddPlantAsync(plant);
+            else
+                await DemoPlantStore.Current.EditPlantAsync(plant);
         }
-        catch (Exception error) when (error is IOException or UnauthorizedAccessException or System.Text.Json.JsonException)
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException or System.Text.Json.JsonException or InvalidOperationException)
         {
             SaveButton.IsEnabled = true;
             await DisplayAlertAsync("Растение не удалось сохранить", "Введённые данные остались в форме. Попробуйте ещё раз.", "ОК");

@@ -5,6 +5,7 @@ public partial class PlantDetailsPage : ContentPage, IQueryAttributable
     internal const string RouteName = "plant-details";
     private const string PlantKey = "plant";
     private CollectionPlantPreview? currentPlant;
+    private bool refreshAfterEdit;
 
     public PlantDetailsPage() => InitializeComponent();
 
@@ -16,6 +17,11 @@ public partial class PlantDetailsPage : ContentPage, IQueryAttributable
         if (!query.TryGetValue(PlantKey, out var value) || value is not CollectionPlantPreview plant)
             return;
 
+        ShowPlant(plant);
+    }
+
+    private void ShowPlant(CollectionPlantPreview plant)
+    {
         currentPlant = plant;
         UpdateCareButtons(plant);
         Title = PlantName.Text = plant.Name;
@@ -24,12 +30,10 @@ public partial class PlantDetailsPage : ContentPage, IQueryAttributable
         PlantStatus.Text = plant.Status;
         CareInstructions.Text = plant.CareInstructions;
 
-        bool isFicus = plant.Photo == "plant_ficus.jpg";
         HistoryLink.Text = $"Все записи ({plant.WateringCount}) ›";
         LastWatering.Text = plant.LastWatering ?? "Пока нет записей";
         WateringNote.Text = plant.WateringNote;
         WateringNote.IsVisible = !string.IsNullOrEmpty(plant.WateringNote);
-        EditButton.IsVisible = isFicus;
     }
 
     private void UpdateCareButtons(CollectionPlantPreview plant)
@@ -71,6 +75,35 @@ public partial class PlantDetailsPage : ContentPage, IQueryAttributable
         await Shell.Current.GoToAsync("..");
         if (openNote)
             await WateringNotePage.OpenAsync(plant);
+    }
+
+    private async void OpenEdit(object? sender, EventArgs e)
+    {
+        if (currentPlant is { } plant)
+        {
+            refreshAfterEdit = true;
+            await NewPlantPage.OpenEditAsync(plant.Id);
+        }
+    }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        if (!refreshAfterEdit || currentPlant is not { } plant)
+            return;
+
+        refreshAfterEdit = false;
+        try
+        {
+            var snapshot = await DemoPlantStore.Current.LoadAsync();
+            var updated = snapshot.Collection(DemoPlants.Today).FirstOrDefault(item => item.Id == plant.Id);
+            if (updated is not null)
+                ShowPlant(updated);
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException or System.Text.Json.JsonException)
+        {
+            await DisplayAlertAsync("Не удалось обновить карточку", "Попробуйте открыть карточку снова.", "ОК");
+        }
     }
 
     private async void OpenHistory(object? sender, EventArgs e)

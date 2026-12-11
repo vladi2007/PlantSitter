@@ -31,7 +31,7 @@
             <Button Text="‹ Назад" Clicked="GoBack" FontSize="15" FontAttributes="Bold"
                     HorizontalOptions="Start" WidthRequest="100" HeightRequest="52" CornerRadius="14"
                     BackgroundColor="#E3EDE3" TextColor="#245B43" />
-            <Label Text="Новое растение" Margin="0,6,0,6" FontSize="29" FontAttributes="Bold"
+            <Label x:Name="FormHeading" Text="Новое растение" Margin="0,6,0,6" FontSize="29" FontAttributes="Bold"
                    TextColor="#182C23" SemanticProperties.HeadingLevel="Level1" />
 
             <VerticalStackLayout Spacing="4">

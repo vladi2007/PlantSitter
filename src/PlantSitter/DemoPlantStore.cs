@@ -39,6 +39,13 @@ internal sealed class DemoPlantStore
         }
     }
 
+    public Task EditPlantAsync(Plant editedPlant) =>
+        UpdatePlantAsync(editedPlant.Id, (snapshot, index) =>
+        {
+            snapshot.Plants[index] = editedPlant with { Photo = snapshot.Plants[index].Photo };
+            return snapshot;
+        });
+
     public Task PostponeCheckAsync(string plantId, DateOnly today) =>
         UpdatePlantAsync(plantId, (snapshot, index) =>
         {

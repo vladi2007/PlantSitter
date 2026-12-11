@@ -58,7 +58,7 @@
                 </VerticalStackLayout>
             </Border>
 
-            <Button x:Name="EditButton" Margin="0,12,0,0" Text="Редактировать" Style="{StaticResource Action}" />
+            <Button x:Name="EditButton" Margin="0,12,0,0" Text="Редактировать" Style="{StaticResource Action}" Clicked="OpenEdit" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
