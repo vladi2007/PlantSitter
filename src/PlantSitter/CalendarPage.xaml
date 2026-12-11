@@ -1,0 +1,48 @@
+<ContentPage x:Class="PlantSitter.CalendarPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Календарь"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             SafeAreaEdges="Container"
+             BackgroundColor="#F6F7F1">
+    <ContentPage.Resources>
+        <Style x:Key="CalendarTab" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#E3EDE3" />
+            <Setter Property="TextColor" Value="#245B43" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="HeightRequest" Value="52" />
+            <Setter Property="Padding" Value="0" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView x:Name="CalendarScroll" VerticalScrollBarVisibility="Never">
+            <VerticalStackLayout Padding="24,28,24,12" Spacing="16">
+                <Label Text="Календарь" FontSize="34" FontAttributes="Bold" TextColor="#182C23"
+                       SemanticProperties.HeadingLevel="Level1" />
+                <Border BackgroundColor="White" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="12">
+                    <VerticalStackLayout Spacing="9">
+                        <Label Text="Декабрь 2026" FontSize="18" FontAttributes="Bold" TextColor="#182C23" />
+                        <Grid x:Name="MonthGrid" ColumnDefinitions="*,*,*,*,*,*,*"
+                              RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="2" RowSpacing="3" />
+                        <Label Text="•  Есть проверки" FontSize="12" TextColor="#245B43" />
+                    </VerticalStackLayout>
+                </Border>
+                <Label x:Name="SelectedHeading" FontSize="23" FontAttributes="Bold" TextColor="#182C23"
+                       SemanticProperties.HeadingLevel="Level2" />
+                <VerticalStackLayout x:Name="SelectedChecks" Spacing="9" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*,*" ColumnSpacing="7"
+              BackgroundColor="White" Padding="20,10,20,14">
+            <Button Text="Сегодня" Style="{StaticResource CalendarTab}" Clicked="OpenToday" />
+            <Button Grid.Column="1" Text="Все растения" Style="{StaticResource CalendarTab}" Clicked="OpenCollection" />
+            <Button Grid.Column="2" Text="Календарь" Style="{StaticResource CalendarTab}"
+                    BackgroundColor="#245B43" TextColor="White" />
+        </Grid>
+    </Grid>
+</ContentPage>

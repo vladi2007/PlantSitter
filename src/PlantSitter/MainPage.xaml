@@ -48,7 +48,7 @@
                 <Button Text="Все растения" Clicked="OpenCollection" FontSize="13" FontAttributes="Bold" Padding="0" CornerRadius="14" BackgroundColor="{StaticResource PlantPale}" TextColor="{StaticResource PlantGreen}" />
             </Border>
             <Border Grid.Column="2" StrokeThickness="0" StrokeShape="RoundRectangle 14" HeightRequest="52">
-                <Label Text="Календарь" Style="{StaticResource TodayTab}" />
+                <Button Text="Календарь" Clicked="OpenCalendar" FontSize="13" FontAttributes="Bold" Padding="0" CornerRadius="14" BackgroundColor="{StaticResource PlantPale}" TextColor="{StaticResource PlantGreen}" />
             </Border>
         </Grid>
     </Grid>

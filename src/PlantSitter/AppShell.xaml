@@ -10,5 +10,8 @@
         <Tab Title="Все растения" Route="Collection">
             <ShellContent Route="CollectionPage" ContentTemplate="{DataTemplate local:AllPlantsPage}" />
         </Tab>
+        <Tab Title="Календарь" Route="Calendar">
+            <ShellContent Route="CalendarPage" ContentTemplate="{DataTemplate local:CalendarPage}" />
+        </Tab>
     </TabBar>
 </Shell>

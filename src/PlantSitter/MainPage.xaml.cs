@@ -122,4 +122,7 @@ public partial class MainPage : ContentPage
 
     private async void OpenCollection(object? sender, EventArgs e) =>
         await Shell.Current.GoToAsync("//MainTabs/Collection/CollectionPage");
+
+    private async void OpenCalendar(object? sender, EventArgs e) =>
+        await Shell.Current.GoToAsync(CalendarPage.ShellRoute);
 }

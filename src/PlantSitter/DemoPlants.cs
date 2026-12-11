@@ -82,6 +82,9 @@ internal sealed record PlantSnapshot(Plant[] Plants, WateringRecord[] Waterings)
             .OrderBy(plant => plant.Id switch { "fern" => 0, "sansevieria" => 1, "orchid" => 2, _ => 3 })
             .Select(plant => CreatePreview(plant, today)).ToArray();
 
+    public IEnumerable<CollectionPlantPreview> CalendarChecks(DateOnly selected, DateOnly today) =>
+        Plants.Where(plant => plant.NextCheck == selected).Select(plant => CreatePreview(plant, today));
+
     private bool WasWatered(string plantId, DateOnly date) =>
         Waterings.Any(record => record.PlantId == plantId && record.Date == date);
 

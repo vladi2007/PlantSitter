@@ -37,4 +37,7 @@ public partial class AllPlantsPage : ContentPage
         if (e.Parameter is CollectionPlantPreview plant)
             await PlantDetailsPage.OpenAsync(plant);
     }
+
+    private async void OpenCalendar(object? sender, EventArgs e) =>
+        await Shell.Current.GoToAsync(CalendarPage.ShellRoute);
 }
