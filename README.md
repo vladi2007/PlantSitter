@@ -53,4 +53,5 @@ PlantSitter — мобильное приложение для ухода за �
 
 ## Сборки
 
-Ссылки на сборки для Android и iOS появятся после публикации.
+- Android — [скачать PlantSitter 1.0 (.apk)](https://drive.google.com/file/d/1-t99pbSNNwhzSvd6tIA1wVSKDYMMCgrb/view?usp=drivesdk)
+- iOS — сборка пока недоступна.
